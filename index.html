@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11131b">
+  <title>iPadOS Simulator — Prototype</title>
+  <link rel="stylesheet" href="styles/system.css">
+</head>
+<body>
+  <main id="device" class="device" aria-label="iPadOS simulator">
+    <div class="wallpaper"></div>
+    <section id="welcome" class="screen welcome-screen">
+      <div class="welcome-top">WELCOME</div>
+      <div id="hello-word" class="hello-word" aria-live="polite">こんにちは</div>
+      <div class="welcome-bottom">
+        <span>スワイプして設定を開始</span>
+        <span class="swipe-mark">↑</span>
+      </div>
+      <button id="start-setup" class="invisible-hit" aria-label="初期設定を開始"></button>
+    </section>
+
+    <section id="setup" class="screen setup-screen hidden">
+      <div class="glass setup-card">
+        <div class="eyebrow">WELCOME TO YOUR IPAD</div>
+        <h1 id="setup-title">こんにちは。</h1>
+        <p id="setup-description">言語と地域を選択してください。</p>
+        <div id="setup-content" class="setup-content">
+          <label class="field-label" for="language">言語</label>
+          <select id="language" class="glass-field">
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+          </select>
+          <label class="field-label" for="region">地域</label>
+          <select id="region" class="glass-field">
+            <option>日本</option><option>United States</option><option>France</option><option>Deutschland</option>
+          </select>
+        </div>
+        <div class="setup-actions">
+          <button id="setup-back" class="glass-button secondary hidden">戻る</button>
+          <button id="setup-next" class="glass-button">続ける <span>›</span></button>
+        </div>
+        <div class="step-dots" id="step-dots"><i class="active"></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <section id="home" class="screen home-screen hidden">
+      <header class="status-bar">
+        <span id="clock">9:41</span>
+        <span class="status-right"><span>●●●</span><span>Wi-Fi</span><span>▰</span></span>
+      </header>
+      <div class="home-date">
+        <div class="date-small">12月16日 水曜日</div>
+        <div class="date-large">こんにちは。</div>
+      </div>
+      <div class="app-grid">
+        <button class="app-icon" data-app="設定"><span class="app-symbol settings-symbol">⚙</span><small>設定</small></button>
+        <button class="app-icon" data-app="写真"><span class="app-symbol photos-symbol">✿</span><small>写真</small></button>
+        <button class="app-icon" data-app="メモ"><span class="app-symbol notes-symbol">▤</span><small>メモ</small></button>
+        <button class="app-icon" data-app="カレンダー"><span class="app-symbol calendar-symbol"><b>水</b><strong>16</strong></span><small>カレンダー</small></button>
+        <button class="app-icon" data-app="ファイル"><span class="app-symbol files-symbol">▣</span><small>ファイル</small></button>
+        <button class="app-icon" data-app="Safari"><span class="app-symbol safari-symbol">◉</span><small>Safari</small></button>
+        <button class="app-icon" data-app="時計"><span class="app-symbol clock-symbol">◷</span><small>時計</small></button>
+        <button class="app-icon" data-app="アップデート"><span class="app-symbol update-symbol">↓</span><small>アップデート</small></button>
+      </div>
+      <nav class="dock glass" aria-label="Dock">
+        <button class="dock-app" data-app="Safari">◉</button>
+        <button class="dock-app" data-app="メモ">▤</button>
+        <button class="dock-app" data-app="写真">✿</button>
+        <button class="dock-app" data-app="設定">⚙</button>
+      </nav>
+      <button id="control-center" class="cc-handle" aria-label="コントロールセンターを開く"></button>
+      <div id="app-panel" class="app-panel glass hidden">
+        <div class="panel-grabber"></div>
+        <button id="close-app" class="close-button" aria-label="閉じる">×</button>
+        <div id="app-panel-content"></div>
+      </div>
+      <div id="cc-panel" class="cc-panel glass hidden">
+        <div class="panel-grabber"></div>
+        <h2>コントロールセンター</h2>
+        <div class="cc-grid">
+          <button class="cc-tile active" data-toggle="wifi">◉<small>Wi-Fi</small></button>
+          <button class="cc-tile active" data-toggle="bluetooth">ᛒ<small>Bluetooth</small></button>
+          <button class="cc-tile" data-toggle="focus">☾<small>集中モード</small></button>
+          <button class="cc-tile" data-toggle="dark">◐<small>外観</small></button>
+        </div>
+        <label class="slider-label">明るさ <input id="brightness" type="range" min="35" max="100" value="100"></label>
+        <label class="slider-label">音量 <input type="range" min="0" max="100" value="65"></label>
+      </div>
+      <div class="home-indicator"></div>
+    </section>
+  </main>
+  <script src="src/app.js"></script>
+</body>
+</html>
